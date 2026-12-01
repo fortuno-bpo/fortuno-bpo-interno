@@ -206,6 +206,11 @@ for(const form of document.querySelectorAll('#lead-form,#popup-lead-form')){
      if(config.chatgptCampaign && typeof window.oaiq === 'function'){
        window.oaiq('measure','lead_created',{type:'customer_action'});
      }
+     if (window.parent !== window) {
+  for (const origin of ['https://fortunogestao.com.br', 'https://www.fortunogestao.com.br']) {
+    window.parent.postMessage({ type: 'fortuno:lead', url: whatsappUrl, source: lead.source }, origin);
+  }
+}
      const message=config.whatsappMessage ? `${config.whatsappMessage}\n\nNome: ${lead.name}\nWhatsApp: ${phone.value.trim()}` : `Olá, Fortuno! Meu nome é ${lead.name} e meu WhatsApp é ${phone.value.trim()}. Gostaria de conversar sobre o BPO Financeiro.`;
      status.dataset.state='success';status.textContent='Abrindo o WhatsApp para você confirmar a mensagem.';
      const whatsappUrl=`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
